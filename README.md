@@ -52,3 +52,7 @@ claude plugin install kumabeya --marketplace syaffers/kumabeya
 `hooks/engine.ts` draws the room and Maku (80 × 40 pixels per frame);
 `hooks/register.tsx` maps Claude Code events to his actions and repaints the
 pane. Run `claude plugin validate .` and `claude plugin test .` from this folder.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
