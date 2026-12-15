@@ -4,6 +4,11 @@ A Claude Code mod: Maku, a young developer bear in an indigo jinbei, lives in a
 pixel-art Edo nagaya room in a pane above your prompt, and does a job around the
 room for whatever Claude is doing.
 
+![Maku reading, investigating, typing and cooking along with a Claude Code session, slipping up when a test fails and bowing when the turn is done](docs/maku.gif)
+
+<sub>Rendered from the mod's own engine, cell for cell as it draws in the pane
+(`docs/demo` has the script).</sub>
+
 | Claude is… | Maku… |
 |---|---|
 | running a shell command | cooks at the stove (chops, on a combo of 3+) |
