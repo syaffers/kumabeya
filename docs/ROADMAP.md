@@ -46,17 +46,21 @@ The whole room in a pane above the prompt: 80 × 20 cells (80 × 40 pixels).
     the right half empty. Medium only pays off in the dock.
   - Whether the dock can go on the left is an open question.
 
-### Small: a square in the corner, a tight side profile
+### Small: a square in the corner, a tight close-up
 
-- A small square near the bottom-right corner, close to the prompt: **20 × 20 pixels**
-  (20 × 10 cells).
-- One tight side-profile shot of Maku, with every action acted out in that framing:
-  tasting from the ladle, typing, sipping tea, on the phone, the startled face, the
-  nap bubble, the magnifying glass. Not the whole head: eye, glasses, snout, an ear
-  tip and the prop are what matter.
-- Drawn at 20 × 20 from the side head in `docs/closeup/heads.py`, by hand, once the
-  heads are settled. (Squeezing the 32 × 32 drawings down automatically, "seam
-  ripping", was tried and dropped: the results were not good enough.)
+- A small square near the bottom-right corner, close to the prompt: **20 × 20 or
+  24 × 24 pixels** (20 × 10 or 24 × 12 cells).
+- A tight close-up of Maku, with every action acted out in that framing: tasting from
+  the ladle, typing, sipping tea, on the phone, the startled face, the nap bubble, the
+  magnifying glass. Not the whole head: eyes, glasses, snout and the prop are what
+  matter.
+- Action close-ups, cropped by hand from the heads (`docs/closeup/actions.py`): each
+  action picks the angle that shows its prop best, not only the side. Eight so far, at
+  24 × 24: front (edit, slip-up, bonsai), ¾ (tea, web search, phone), side (cook, nap).
+
+  ![Action close-ups](closeup/actions.png)
+- Squeezing the 32 × 32 drawings down automatically ("seam ripping") was tried and
+  dropped: the results were not good enough.
 - Claude Code's limits: the `BesidePrompt` site can float a box over the transcript
   near the right edge, just above the prompt, which is the corner we want. But that
   site only takes `Box`, `Text`, `Client` and (in the terminal) `Image`, **not**

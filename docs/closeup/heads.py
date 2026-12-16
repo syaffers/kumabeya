@@ -191,6 +191,8 @@ def mood(view, kind):
             if w == 2: pts = [(x, y + 1), (x + 1, y), (x + 2, y + 1)]
             else: pts = [(x, y), (x + 1, y + 1)]
             for p in pts: g[p[1]][p[0]] = 'e'
+        elif kind == 'down':
+            for xx in range(x, x + w): g[y + 1][xx] = 'e'; g[y][xx] = 'F'
         elif kind == 'shock':
             for yy in (y, y + 1, y + 2):
                 for xx in range(x, x + w): g[yy][xx] = 'w'
@@ -199,7 +201,35 @@ def mood(view, kind):
         for x, y, w in BROWS[view]:
             for xx in range(x, x + w):
                 if g[y][xx] == 'F': g[y][xx] = 'f'; g[y - 1][xx] = 'F'
+    if kind == 'shock':
+        for (x, y), c in MOUTH_SHOCK[view]: g[y][x] = c
+        pop_glasses(g)
     return [''.join(r) for r in g]
+
+# startled, as in the room's slip-up: the mouth opens (dark, pink tongue),
+# the glasses jump up a pixel and their glints go white
+def _m(clear, n, p): return [(q, c) for qs, c in ((clear, 'm'), (n, 'n'), (p, 'p')) for q in qs]
+MOUTH_SHOCK = {
+  'front': _m([(12, 17), (19, 17), (13, 18), (14, 18), (17, 18), (18, 18)],
+              [(14, 18), (15, 18), (16, 18), (17, 18), (13, 19), (14, 19), (17, 19), (18, 19), (14, 20), (15, 20), (16, 20), (17, 20)],
+              [(15, 19), (16, 19)]),
+  'threeq': _m([(21, 18), (28, 18), (22, 19), (23, 19), (24, 19), (25, 19), (27, 19)],
+               [(23, 19), (24, 19), (25, 19), (26, 19), (22, 20), (23, 20), (26, 20), (24, 21), (25, 21)],
+               [(24, 20), (25, 20)]),
+  'side': _m([(23, 18), (27, 18), (24, 19), (25, 19), (26, 19)],
+             [(24, 18), (25, 18), (26, 18), (27, 18), (23, 19), (24, 19), (27, 19), (24, 20), (25, 20), (26, 20)],
+             [(25, 19), (26, 19)]),
+}
+GLASS = set('gGb')
+def pop_glasses(g):
+    pts = [(x, y) for y in range(7, 17) for x in range(len(g[0])) if g[y][x] in GLASS]
+    keep = {p: g[p[1]][p[0]] for p in pts}
+    for x, y in pts:                      # what was under the frame: the first pixel below that isn't glasses
+        yy = y + 1
+        while yy < len(g) and g[yy][x] in GLASS: yy += 1
+        g[y][x] = g[yy][x] if g[yy][x] not in 'oe' else 'f'
+    for (x, y), c in keep.items():
+        g[y - 1][x] = 'w' if c == 'G' else c
 MOODS = ['open', 'blink', 'happy', 'shock']
 
 if __name__ == '__main__':
