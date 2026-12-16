@@ -54,7 +54,7 @@ The whole room in a pane above the prompt: 80 × 20 cells (80 × 40 pixels).
   the ladle, typing, sipping tea, on the phone, the startled face, the nap bubble, the
   magnifying glass. Not the whole head: eyes, glasses, snout and the prop are what
   matter.
-- Action close-ups, cropped by hand from the heads (`docs/closeup/actions.py`): each
+- Action close-ups, composed on the templates and cropped by hand (`docs/closeup/actions.py`): each
   action picks the angle that shows its prop best, not only the side. Eight so far, at
   24 × 24: front (edit, slip-up, bonsai), ¾ (tea, web search, phone), side (cook, nap).
 
@@ -76,8 +76,11 @@ The whole room in a pane above the prompt: 80 × 20 cells (80 × 40 pixels).
 ### Shared pieces
 
 - Detailed views of Maku (front, ¾, side) at 32 × 32 pixels, for his facial structure:
-  `docs/closeup/heads.py` has them placed pixel by pixel, with round glasses and four
-  moods that swap only the eyes and brows. The storyboard (Board 11) has
+  `docs/closeup/templates.py` has a bare head per view (no face) and the layers that go
+  on it (muzzle, mouth, eyes, brows, glasses, nose); `compose.py` stacks them in a fixed
+  order for each mood, and `actions.py` adds props and crops.
+
+  ![Templates and layers](closeup/layers.png) The storyboard (Board 11) has
   them with expressions, the reference, and a side-profile mood board.
 
   ![Maku up close: front, ¾, side](closeup/turnaround.png)

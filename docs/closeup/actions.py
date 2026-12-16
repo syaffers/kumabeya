@@ -1,8 +1,8 @@
-"""Action close-ups: a head from heads.py, props drawn round it, then a 24 x 24 crop by hand.
+"""Action close-ups: a composed head (compose.py), props drawn round it, then a 24 x 24 crop by hand.
 
     python3 actions.py out.json   # rows of palette letters per shot
 """
-from heads import PAL, mood
+from compose import PAL, mood
 PAL.update({'c': '#7f9f6e', 'C': '#5c7a50', 'r': '#e9e1cc', 'v': '#f7f3ea', 'a': '#d8ecfa', 'A': '#8fb3d3',
             'y': '#d4a843', 'Y': '#9c7428', 'z': '#2a2d33', 'Z': '#4a4f58', 'l': '#bfe6ff', 'q': '#6fb0e8',
             '!': '#e8553d', 'u': '#c9a46a', 'U': '#8a6a3a', 'x': '#c3c8d0', 'X': '#8b919b', 'i': '#6a9a48', 'I': '#3f6a2a',
