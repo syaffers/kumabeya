@@ -1,6 +1,7 @@
 """Maku up close: a 32x32 bust in three views (front, 3/4, side) and four moods.
 
     python3 maku-bust.py out.json   # rows of palette letters per mood and view
+"""
 
 import json, math, sys
 N = 32

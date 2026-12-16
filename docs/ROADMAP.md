@@ -58,8 +58,11 @@ The whole room in a pane above the prompt: 80 × 20 cells (80 × 40 pixels).
 
 ### Shared pieces
 
-- Detailed views of Maku (front, ¾, side) are being designed on the storyboard, along
-  with a side-profile mood board: they feed the small view.
+- Detailed views of Maku (front, ¾, side) at 32 × 32 pixels: `docs/closeup/` has the
+  drawing code and a turnaround. The storyboard (Board 11) has them with expressions
+  and a side-profile mood board. They feed the small view.
+
+  ![Maku up close: front, ¾, side](closeup/turnaround.png)
 - One engine, three cameras: the room stays the single source of truth, and each size
   is a different crop or close-up of it.
 - A setting for the size and side, and `/kuma small|medium|large` (alongside
