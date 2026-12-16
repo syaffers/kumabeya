@@ -1,20 +1,23 @@
-"""Small-view shots: a side-profile close-up plus a prop, tightened to 20x20 / 16x16 by seam ripping.
+from heads import PAL, mood
+def ell(*a): return set()
+"""Small-view shots: the side head plus a prop, tightened to 20x20 / 16x16 by seam ripping.
 
     python3 shots.py out.json   # per shot: the full drawing, a plain crop, ripped to 20 and to 16
 """
 import json, sys
-from maku_bust import *
+
 PAL.update({'c': '#7f9f6e', 'C': '#5c7a50', 'r': '#e9e1cc', 'v': '#f7f3ea', 'b': '#d8ecfa', 'B': '#8fb3d3',
-            'y': '#d4a843', 'Y': '#9c7428', 'z': '#2a2d33', 'Z': '#4a4f58', 'l': '#9fd3f5', 'd': '#8a5a33', 'D': '#5e3b1f',
+            'y': '#d4a843', 'Y': '#9c7428', 'z': '#2a2d33', 'Z': '#4a4f58', 'l': '#9fd3f5', 'u': '#8a5a33', 'U': '#5e3b1f',
             '!': '#e8553d', 'q': '#6fb0e8', 'W': '#c9b48c', 'X': '#a8946f'})
 W, H = 44, 32
-PROTECT = set('ewgGnp' 'cCrvbB' 'yYzZlqdD!')  # face features and every prop colour
+PROTECT = set('ewgGnpNdb' 'cCrvB' 'yYzZlquU!')  # face features and every prop colour
 
-def base(mood):
-    g = [list(r) + ['.'] * (W - 32) for r in side(mood)]
-    return g
+def base(m):
+    return [list(r) + ['.'] * (W - 32) for r in mood('side', m)]
+DX = 0
 def put(g, pts, ch):
     for x, y in pts:
+        x += DX
         if 0 <= x < W and 0 <= y < H: g[y][x] = ch
 def box(x0, y0, x1, y1): return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
 def paw(g, x, y):
@@ -27,7 +30,7 @@ def tea(g):
     paw(g, 24, 23)
 def cook(g):
     put(g, box(25, 17, 31, 20), 'o'); put(g, box(26, 18, 30, 19), 'y'); put(g, box(26, 18, 30, 18), 'r')
-    for i in range(8): put(g, {(25 - i, 21 + i)}, 'D'); put(g, {(24 - i, 21 + i)}, 'o')
+    for i in range(8): put(g, {(25 - i, 21 + i)}, 'U'); put(g, {(24 - i, 21 + i)}, 'o')
     for x, y in ((28, 15), (29, 14), (29, 13), (28, 12), (31, 15), (32, 14), (32, 13)): put(g, {(x, y)}, 'v')
     paw(g, 20, 26)
     put(g, box(28, 27, 43, 31), 'Z'); put(g, box(28, 27, 43, 27), 'z')
@@ -57,7 +60,7 @@ def detective(g):
     put(g, {(x, y) for x in range(W) for y in range(H) if (x + .5 - 30) ** 2 + (y + .5 - 12) ** 2 < 3.4 ** 2}, 'b')
     put(g, ring, 'y'); put(g, {p for p in ring if p[0] > 30 and p[1] > 12}, 'Y')
     put(g, {(28, 10), (27, 11)}, 'v')
-    for i in range(6): put(g, {(26 - i, 17 + i), (27 - i, 17 + i)}, 'D')
+    for i in range(6): put(g, {(26 - i, 17 + i), (27 - i, 17 + i)}, 'U')
     paw(g, 21, 22)
 
 SHOTS = [('tea', 'blink', tea, 'Tea: eyes closed over the rim'), ('cook', 'happy', cook, 'Cook: tasting from the ladle'),
@@ -107,10 +110,14 @@ def rip(g, tw, th):
 def crop_only(g, x0, y0, n):
     return [''.join(r[x0:x0 + n]) for r in g[y0:y0 + n]]
 
+
 if __name__ == '__main__':
+    import json, sys
     out = {}
-    for name, mood, fn, cap in SHOTS:
-        g = base(mood); fn(g)
-        out[name] = {'cap': cap, 'full': [''.join(r) for r in g], 'r20': rip(g, 20, 20), 'r16': rip(g, 16, 16),
-                     'c20': crop_only(g, 12, 4, 20)}
+    for name, m, fn, cap in SHOTS:
+        g = base(m)
+        DX = 0 if name == 'phone' else 3
+        fn(g)
+        DX = 0
+        out[name] = {'cap': cap, 'full': [''.join(r) for r in g], 'r20': rip(g, 20, 20), 'r16': rip(g, 16, 16), 'c20': crop_only(g, 14, 3, 20)}
     json.dump({'pal': PAL, 'shots': out}, open(sys.argv[1], 'w'))

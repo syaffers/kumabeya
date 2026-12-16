@@ -1,4 +1,4 @@
-"""Maku up close, round 3: front, 3/4 and side heads, every pixel placed by hand.
+"""Maku up close: front, 3/4 and side heads, every pixel placed by hand, round glasses.
 
 Each row is written as runs: '5.' is five background pixels, 'o' one outline pixel.
     python3 heads.py out.json   # rows of palette letters per mood and view
@@ -75,13 +75,13 @@ LEFT = [
  "2. o 2F 4O 2L 5f",            # 6  ear's lower edge
  "3. o L 11f",                  # 7
  "3. o L 3f 3F 5f",             # 8  brow
- "2. o L 3f 5g 4f",             # 9  lens top
- "2. o 3f g G 4f 4g",           # 10 bridge
- "2. o 3f g 2f w e f g 3f",     # 11 eye
+ "2. o L 4f 3g 5f",             # 9  round lens top
+ "2. o 4f g G 2f g 4f",         # 10
+ "2. o 3f g 2f w e f g 3g",     # 11 eye, bridge
  "2. o 3f g 2f 2e f g 3m",      # 12 muzzle starts between the lenses
  "2. o 3f g 5f g m 2n",         # 13 nose
- "2. o 4f 5g m 3n",             # 14 lens bottom
- "2. o 6f 5m 2n",               # 15
+ "2. o 4f g 3f g m 3n",         # 14
+ "2. o 5f 3g 3m 2n",            # 15 round lens bottom
  "2. o 5f 7m n",                # 16
  "2. o 5f 7m d",                # 17 philtrum
  "3. o 4f 5m 2d m",             # 18 mouth
@@ -109,7 +109,7 @@ def build():
             elif c == 'L' and y < 24: g[y][x] = 'f'
             elif c in 'wGN': g[y][x] = 'f' if c != 'w' else 'e'
     # glints and eye highlights sit top-left in both eyes (one light)
-    g[10][20] = 'G'; g[11][21] = 'w'; g[11][22] = 'e'
+    g[10][21] = 'G'; g[11][21] = 'w'; g[11][22] = 'e'
     g[17][12] = 'd'; g[17][19] = 'd'           # mouth corners turn up
     g[13][14] = 'N'; g[13][15] = 'N'
     # shadow side: fur near the right edge darkens
@@ -132,22 +132,22 @@ ROWS = [
  "2. o f p P p F K 7L f 6O f o 7.",                  # 5
  "2. o 2F 4O 2L 14f o 6.",                           # 6
  "3. o L 20f o 6.",                                  # 7
- "3. o L 3f 4F 8f 3F 3f o 5.",                       # 8  brows
- "2. o L 3f 6g 6f 3g 4f o 5.",                       # 9  lens tops
- "2. o 3g g G 5f g 4g g G 2f g 3f o 5.",             # 10 arm, bridge
- "2. o 3f g 3f w e f g 4f g f e f g 3f o 5.",        # 11 eyes
- "2. o 3f g 3f 2e f g 4f g f e f g 3f o 5.",         # 12
- "2. o 3f g 6f g 2f 2m g 3f g f 4n 4.",              # 13 nose
- "2. o 4f 6g f 5m 3g m 5n 4.",                       # 14 lens bottoms
- "2. o 11f 10m 4n o 3.",                             # 15
- "2. o 10f 12m 2n m o 3.",                           # 16
- "3. o 9f 7m d 4m d m d o 3.",                       # 17 mouth
- "3. o 9f 8m 4d m d o 4.",                           # 18
- "4. o 8f F 11M o 6.",                               # 19
- "5. o 7f 2F 8M 2o 7.",                              # 20
- "6. 2o 7F 6M 2o 9.",                                # 21
- "8. 3o 9F o 11.",                                   # 22
- "11. 9o 12.",                                       # 23 chin
+ "3. o L 8f 4F 4f 3F 2f o 5.",                       # 8  brows: near one mid-face
+ "2. o L 9f 3g 5f 2g 3f o 5.",                       # 9  round lens tops
+ "2. o 9f g G 2f g 3f g G f g 2f o 5.",              # 10
+ "2. o f 4K 3g g 2f w e f g 2g g f e g 2f o 5.",     # 11 arm back to the ear; near eye mid-face; far eye a sliver
+ "2. o 8f g 2f 2e f g 2f g f e g 2f o 5.",           # 12
+ "2. o 8f g 5f g 2m g 2f g f 4n 3.",                 # 13 nose
+ "2. o 9f g 3f g 3m g 2m g 5n 3.",                   # 14
+ "2. o 10f 3g 5m 2g 2m 4n o 2.",                     # 15 lens bottoms
+ "2. o 11f 12m 2n m o 2.",                           # 16
+ "3. o 10f 7m d 4m d m d o 2.",                      # 17 mouth
+ "3. o 9f 9m 4d m d o 3.",                           # 18
+ "4. o 9f F 11M o 5.",                               # 19
+ "5. o 8f 2F 8M 2o 6.",                              # 20
+ "6. 2o 8F 6M 2o 8.",                                # 21
+ "8. 3o 10F o 10.",                                  # 22
+ "11. 10o 11.",                                      # 23 chin
  "5. 2o 8h 2j 3L 2j 3h 2o 5.",                       # 24 collar
  "3. 2o 11h 2j L 2j 6h 2o 3.",                       # 25
  ". 2o 14h 3j 9h 2o .",                              # 26
@@ -159,18 +159,18 @@ ROWS = [
 ]
 def build():
     g = [list(r) for r in grid(ROWS)]
-    g[13][25] = 'N'; g[14][24] = 'N'
+    g[13][26] = 'N'; g[14][25] = 'N'
     for y in range(5, 24):                       # far side in shadow
-        for x in range(17, 31):
+        for x in range(19, 31):
             if g[y][x] == 'f' and any(x + k < 32 and g[y][x + k] == 'o' for k in (1, 2)): g[y][x] = 'F'
     return stripes([''.join(r) for r in g], 25)
 TQ = build()
 
 # ---- moods ----
 VIEWS = {'front': (FRONT, [(9, 11, 2), (21, 11, 2)]),
-         'threeq': (TQ, [(10, 11, 2), (20, 11, 1)]),
+         'threeq': (TQ, [(14, 11, 2), (22, 11, 1)]),
          'side': (SIDE, [(21, 11, 2)])}
-BROWS = {'front': [(8, 8, 3), (21, 8, 3)], 'threeq': [(8, 8, 4), (20, 8, 3)], 'side': [(21, 8, 3)]}
+BROWS = {'front': [(8, 8, 3), (21, 8, 3)], 'threeq': [(13, 8, 4), (21, 8, 3)], 'side': [(21, 8, 3)]}
 def mood(view, kind):
     rows, eyes = VIEWS[view]
     g = [list(r) for r in rows]
@@ -182,7 +182,7 @@ def mood(view, kind):
             for xx in range(x, x + w): g[y + 1][xx] = 'e'
         elif kind == 'happy':
             if w == 2: pts = [(x, y + 1), (x + 1, y), (x + 2, y + 1)]
-            else: pts = [(x - 1, y + 1), (x, y), (x + 1, y + 1)]
+            else: pts = [(x - 1, y + 1), (x, y)]
             for p in pts: g[p[1]][p[0]] = 'e'
         elif kind == 'shock':
             for yy in (y, y + 1, y + 2):

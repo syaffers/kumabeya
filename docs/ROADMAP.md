@@ -55,7 +55,7 @@ The whole room in a pane above the prompt: 80 × 20 cells (80 × 40 pixels).
   nap bubble, the magnifying glass. Not the whole head: eye, glasses, snout, an ear
   tip and the prop are what matter.
 - **Seam ripping**, a first experiment (`docs/closeup/shots.py`): draw the shot at
-  full detail (the 32 × 32 side view plus the prop), then remove whole columns and
+  full detail (the 32 × 32 side head plus the prop), then remove whole columns and
   rows that carry least (plain fur, the back of the head, the jinbei), never one
   with the eye, glasses, nose, an ear or the prop, until it fits. Then crop around
   those if it still doesn't. Results:
@@ -81,9 +81,9 @@ The whole room in a pane above the prompt: 80 × 20 cells (80 × 40 pixels).
 ### Shared pieces
 
 - Detailed views of Maku (front, ¾, side) at 32 × 32 pixels, for his facial structure:
-  `docs/closeup/heads.py` has them placed pixel by pixel (round 3), with four moods
-  that swap only the eyes and brows. `maku_bust.py` is the older generated version
-  that `shots.py` still uses. The storyboard (Board 11) has
+  `docs/closeup/heads.py` has them placed pixel by pixel, with round glasses and four
+  moods that swap only the eyes and brows. `shots.py` builds the small-view shots from
+  the same side head. The storyboard (Board 11) has
   them with expressions, the small-view shots, and a side-profile mood board.
 
   ![Maku up close: front, ¾, side](closeup/turnaround.png)
