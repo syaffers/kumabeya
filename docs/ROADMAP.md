@@ -81,7 +81,9 @@ The whole room in a pane above the prompt: 80 × 20 cells (80 × 40 pixels).
 ### Shared pieces
 
 - Detailed views of Maku (front, ¾, side) at 32 × 32 pixels, for his facial structure:
-  `docs/closeup/` has the drawing code and a turnaround. The storyboard (Board 11) has
+  `docs/closeup/heads.py` has them placed pixel by pixel (round 3), with four moods
+  that swap only the eyes and brows. `maku_bust.py` is the older generated version
+  that `shots.py` still uses. The storyboard (Board 11) has
   them with expressions, the small-view shots, and a side-profile mood board.
 
   ![Maku up close: front, ¾, side](closeup/turnaround.png)
