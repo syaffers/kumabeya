@@ -14,6 +14,7 @@ const MIN_DWELL = 25 // frames an action plays before Maku moves on
 const AFTERGLOW = 30 // frames a finished tool's action lingers
 const NAP_AFTER = Math.round(120_000 / TICK) // idle for 2 minutes
 const BG = 0x1d130c
+const RETRY = 11 // frames to wait after a refused repaint (about a second)
 const STORE_KEY = 'score'
 const FLEET = /(^|[\s;&|(])(ssh|scp|rsync|mosh|ansible|ansible-playbook)\s/
 
@@ -63,7 +64,13 @@ export const register: Register = on => {
   let level = 1
 
   let columns = 80
-  let isMounted = false
+  // Whether the pane is open and drawn, as far as the mod knows. A refused
+  // repaint does not clear it: the pane may be between a close and a reopen,
+  // or not mounted yet, so the timer waits a moment and tries again.
+  let isShown = false
+  let misses = 0 // repaints refused in a row
+  let retryAt = 0
+  let epoch = 0 // bumped on every draw and close; older answers are ignored
   let isBlitting = false
   let lastCells = ''
   let lastWord = ''
@@ -179,21 +186,29 @@ export const register: Register = on => {
     $.clock.every(TICK, () => {
       frame = step()
       const word = WORDS[shown] ?? shown
-      if (!isMounted && word !== lastWord) $.ui.status(`Maku: ${word} · LV${level} ${score}pt`)
-      lastWord = isMounted ? '' : word
-      if (!isMounted || isBlitting) return
+      const isHidden = !isShown || misses >= 3
+      if (isHidden && word !== lastWord) $.ui.status(`Maku: ${word} · LV${level} ${score}pt`)
+      lastWord = isHidden ? word : ''
+      if (!isShown || isBlitting || t < retryAt) return
       const cells = encode(frame)
       if (cells === lastCells) return
       lastCells = cells
       isBlitting = true
+      const sent = epoch
+      const miss = () => {
+        if (sent !== epoch) return
+        misses++
+        lastCells = ''
+        retryAt = t + RETRY
+      }
       $.ui
         .blit({ requestId: PANE, key: KEY, cells, columns, rows: ROWS })
         .then(r => {
-          if (r.deny) isMounted = false
+          if (r.deny) return miss()
+          if (sent === epoch && misses >= 3) $.ui.status(undefined)
+          if (sent === epoch) misses = 0
         })
-        .catch(() => {
-          isMounted = false
-        })
+        .catch(miss)
         .finally(() => {
           isBlitting = false
         })
@@ -207,7 +222,8 @@ export const register: Register = on => {
     if (arg !== 'on' && arg !== 'off') return { text: 'Usage: /kuma on or /kuma off' }
     if (arg === 'off') {
       await $.ui.close({ id: PANE })
-      isMounted = false
+      isShown = false
+      epoch++
       return { text: 'Maku steps out. /kuma on brings him back.' }
     }
     const opened = await $.ui.open({ id: PANE, title: 'kumabeya · Maku', rows: ROWS })
@@ -221,7 +237,10 @@ export const register: Register = on => {
     }
     const { Raster } = $.ui.resolve(e)
     columns = Math.max(16, Math.min(80, e.props.bodyColumns || 80))
-    isMounted = true
+    isShown = true
+    misses = 0
+    retryAt = 0
+    epoch++
     lastCells = ''
     $.ui.status(undefined)
     const cells = encode(frame ?? step())

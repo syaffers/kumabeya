@@ -87,3 +87,39 @@ test('tool calls add to the score kept from earlier sessions, and the timer repa
   expect(stored.value).toEqual({ score: 42 })
   await ui.unmount()
 })
+
+test('a refused repaint does not freeze Maku: the timer tries again', async ($, on) => {
+  let refused = 0
+  let taken = 0
+  on('command.register', () => ({ value: { command: 'kuma' } }))
+  on('ui.open', () => ({ value: { isPlaced: true } }))
+  on('ui.status', () => ({ value: undefined }))
+  on('store.get', () => ({ value: undefined, version: 0 }))
+  // The pane is not ready for the first two repaints, as right after a reopen.
+  on('ui.blit', () => {
+    if (refused < 2) {
+      refused++
+      return { value: { deny: 'nothing of this plugin is mounted there' } }
+    }
+    taken++
+    return { value: {} }
+  })
+  let ticks = 0
+  let release: () => void = () => {}
+  const gate = new Promise<void>(r => (release = r))
+  on('clock.every', async () => {
+    await gate
+    ticks++
+    return ticks > 60 ? { deny: 'enough' } : { value: undefined }
+  })
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  const ui = await $.ui.mount(PANE)
+
+  release()
+  for (let i = 0; i < 400 && ticks <= 60; i++) await new Promise(r => setTimeout(r, 1))
+
+  expect(refused).toBe(2)
+  expect(taken).toBeGreaterThan(10)
+  await ui.unmount()
+})
