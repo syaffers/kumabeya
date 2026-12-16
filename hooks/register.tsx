@@ -76,6 +76,17 @@ export const register: Register = on => {
   let lastWord = ''
   let frame: Frame | null = null
 
+  // The pane is back: repaint from scratch. Claude Code reuses the last drawing
+  // when a pane reopens unchanged, so this is not left to the render hook.
+  function showing() {
+    isShown = true
+    misses = 0
+    retryAt = 0
+    epoch++
+    lastCells = ''
+    lastWord = ''
+  }
+
   function toolAction(e: { tool: string; command?: unknown }): string {
     const tool = e.tool
     if (tool === 'Bash') {
@@ -189,6 +200,17 @@ export const register: Register = on => {
       const isHidden = !isShown || misses >= 3
       if (isHidden && word !== lastWord) $.ui.status(`Maku: ${word} · LV${level} ${score}pt`)
       lastWord = isHidden ? word : ''
+      // A pane can come back by other roads than /kuma on (a wider terminal,
+      // its tab picked): look every two seconds while it counts as hidden.
+      if (!isShown && t % 22 === 0) {
+        void $.ui.panes().then(list => {
+          const pane = list.find(one => one.id === PANE)
+          if (!isShown && pane?.isPlaced && pane.isShown) {
+            showing()
+            $.ui.status(undefined)
+          }
+        })
+      }
       if (!isShown || isBlitting || t < retryAt) return
       const cells = encode(frame)
       if (cells === lastCells) return
@@ -227,6 +249,11 @@ export const register: Register = on => {
       return { text: 'Maku steps out. /kuma on brings him back.' }
     }
     const opened = await $.ui.open({ id: PANE, title: 'kumabeya · Maku', rows: ROWS })
+    if (opened.isPlaced) {
+      showing()
+      $.ui.status(undefined)
+      $.ui.invalidate('ui.render')
+    }
     return { text: opened.isPlaced ? 'Maku is in.' : `Maku could not get a seat: ${opened.reason}` }
   })
 
@@ -237,11 +264,7 @@ export const register: Register = on => {
     }
     const { Raster } = $.ui.resolve(e)
     columns = Math.max(16, Math.min(80, e.props.bodyColumns || 80))
-    isShown = true
-    misses = 0
-    retryAt = 0
-    epoch++
-    lastCells = ''
+    showing()
     $.ui.status(undefined)
     const cells = encode(frame ?? step())
     return <Raster key={KEY} columns={columns} rows={ROWS} cells={cells} />
