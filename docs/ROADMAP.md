@@ -74,7 +74,7 @@ The whole room in a pane above the prompt: 80 × 20 cells (80 × 40 pixels).
 - Detailed views of Maku (front, ¾, side) at 32 × 32 pixels, for his facial structure:
   `docs/closeup/heads.py` has them placed pixel by pixel, with round glasses and four
   moods that swap only the eyes and brows. The storyboard (Board 11) has
-  them with expressions, the small-view shots, and a side-profile mood board.
+  them with expressions, the reference, and a side-profile mood board.
 
   ![Maku up close: front, ¾, side](closeup/turnaround.png)
 - One engine, three cameras: the room stays the single source of truth, and each size
