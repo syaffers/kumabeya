@@ -1,4 +1,4 @@
-"""Maku up close: front, 3/4 and side heads, every pixel placed by hand, round glasses.
+"""Maku up close: front, 3/4 and side heads, every pixel placed by hand: round glasses, the cowlick.
 
 Each row is written as runs: '5.' is five background pixels, 'o' one outline pixel.
     python3 heads.py out.json   # rows of palette letters per mood and view
@@ -23,6 +23,9 @@ def poke(g, pts, ch):
     g = [list(r) for r in g]
     for x, y in pts: g[y][x] = ch
     return [''.join(r) for r in g]
+
+# the cowlick, on top of the head in every view (shifted left 2 in 3/4)
+COWLICK = [(17, 0, 'o'), (16, 1, 'o'), (17, 1, 'L'), (18, 1, 'o'), (15, 2, 'o'), (16, 2, 'L'), (17, 2, 'f'), (18, 2, 'o'), (15, 3, 'L'), (16, 3, 'f'), (17, 3, 'f')]
 
 # ---- side ----
 HEAD5 = [
@@ -63,6 +66,8 @@ HEAD = [
  "4. o 7L 10f o 9.",                # 5
 ] + HEAD5[5:]
 SIDE = poke(stripes(grid(HEAD + SIDE_BODY[:-1]), 25), [(7, 25), (8, 26), (8, 27), (9, 28), (9, 29), (10, 30)], 'H')
+SIDE = [''.join(r) for r in [[c for c in row] for row in SIDE]]
+for _x, _y, _c in COWLICK: SIDE[_y] = SIDE[_y][:_x] + _c + SIDE[_y][_x + 1:]
 
 # ---- front ----
 LEFT = [
@@ -119,6 +124,7 @@ def build():
     # jinbei: left panel crosses over the right
     for y, x in ((28, 16), (29, 17), (30, 18), (31, 19)): g[y][x] = 'j'
     for y, x in ((28, 17), (29, 18), (30, 19), (31, 20)): g[y][x] = 'j'
+    for x, y, c in COWLICK: g[y][x] = c
     return stripes([''.join(r) for r in g], 26)
 FRONT = build()
 
@@ -126,28 +132,28 @@ FRONT = build()
 ROWS = [
  "32.",                                              # 0
  "4. 4o 11. 4o 9.",                                  # 1  ears
- "3. o 2L 2f o 9. o 2f 2F o 8.",                     # 2
- "2. o L f 2p f F o . 6O o p P 3F o 8.",             # 3  crown
- "2. o f p 2P p F 2O 6L K p P 3F 2o 7.",             # 4
- "2. o f p P p F K 7L f 6O f o 7.",                  # 5
+ "3. o 2L 2f o 9. o 2f F p o 8.",                     # 2
+ "2. o L 2f 2p F o . 6O o f 2F p P o 8.",             # 3  crown
+ "2. o 2f p 2P p 2O 6L K 3F p P 2o 7.",             # 4
+ "2. o F f p P p K 7L f 6O f o 7.",                  # 5
  "2. o 2F 4O 2L 14f o 6.",                           # 6
  "3. o L 20f o 6.",                                  # 7
- "3. o L 8f 4F 4f 3F 2f o 5.",                       # 8  brows: near one mid-face
- "2. o L 9f 3g 5f 2g 3f o 5.",                       # 9  round lens tops
- "2. o 9f g G 2f g 3f g G f g 2f o 5.",              # 10
- "2. o f 4K 3g g 2f w e f g 2g g f e g 2f o 5.",     # 11 arm back to the ear; near eye mid-face; far eye a sliver
- "2. o 8f g 2f 2e f g 2f g f e g 2f o 5.",           # 12
- "2. o 8f g 5f g 2m g 2f g f 4n 3.",                 # 13 nose
- "2. o 9f g 3f g 3m g 2m g 5n 3.",                   # 14
- "2. o 10f 3g 5m 2g 2m 4n o 2.",                     # 15 lens bottoms
- "2. o 11f 12m 2n m o 2.",                           # 16
- "3. o 10f 7m d 4m d m d o 2.",                      # 17 mouth
- "3. o 9f 9m 4d m d o 3.",                           # 18
- "4. o 9f F 11M o 5.",                               # 19
- "5. o 8f 2F 8M 2o 6.",                              # 20
- "6. 2o 8F 6M 2o 8.",                                # 21
- "8. 3o 10F o 10.",                                  # 22
- "11. 10o 11.",                                      # 23 chin
+ "3. o L 8f 4F 7f 2F o 5.",                          # 8  brows; the far one at the edge
+ "2. o L 9f 3g 8f 3g 5.",                            # 9  round lens tops; the far lens crosses the outline
+ "2. o 9f g G 2f g 6f g G F o g 4.",                 # 10
+ "2. o f 4K 3g g 2f w e f g 5g g e F o g 4.",        # 11 near eye mid-face, far eye at the edge
+ "2. o 8f g 2f 2e f g 2f 3m g e F o g 4.",           # 12 the muzzle runs up between the eyes
+ "2. o 8f g 5f g f 4m g 2m o g 4.",                  # 13
+ "2. o 9f g 3f g f 5m g m 4n 3.",                    # 14 nose, under the far eye, over the far lens
+ "2. o 10f 3g 8m 6n 2.",                             # 15
+ "2. o 11f 11m 4n o 2.",                             # 16
+ "3. o 10f 12m 2n m o 2.",                           # 17
+ "3. o 9f 8m d 4m d m d o 2.",                       # 18 mouth
+ "4. o 8f 9m 4d m d o 3.",                           # 19
+ "5. o 7f F 12M o 5.",                               # 20
+ "6. 2o 6F 9M 2o 7.",                                # 21
+ "8. 3o 9F 2o 10.",                                  # 22
+ "11. 9o 12.",                                       # 23 chin
  "5. 2o 8h 2j 3L 2j 3h 2o 5.",                       # 24 collar
  "3. 2o 11h 2j L 2j 6h 2o 3.",                       # 25
  ". 2o 14h 3j 9h 2o .",                              # 26
@@ -159,7 +165,8 @@ ROWS = [
 ]
 def build():
     g = [list(r) for r in grid(ROWS)]
-    g[13][26] = 'N'; g[14][25] = 'N'
+    g[14][26] = 'N'; g[15][25] = 'N'
+    for x, y, c in COWLICK: g[y][x - 2] = c
     for y in range(5, 24):                       # far side in shadow
         for x in range(19, 31):
             if g[y][x] == 'f' and any(x + k < 32 and g[y][x + k] == 'o' for k in (1, 2)): g[y][x] = 'F'
@@ -168,9 +175,9 @@ TQ = build()
 
 # ---- moods ----
 VIEWS = {'front': (FRONT, [(9, 11, 2), (21, 11, 2)]),
-         'threeq': (TQ, [(14, 11, 2), (22, 11, 1)]),
+         'threeq': (TQ, [(14, 11, 2), (24, 11, 1)]),
          'side': (SIDE, [(21, 11, 2)])}
-BROWS = {'front': [(8, 8, 3), (21, 8, 3)], 'threeq': [(13, 8, 4), (21, 8, 3)], 'side': [(21, 8, 3)]}
+BROWS = {'front': [(8, 8, 3), (21, 8, 3)], 'threeq': [(13, 8, 4), (24, 8, 2)], 'side': [(21, 8, 3)]}
 def mood(view, kind):
     rows, eyes = VIEWS[view]
     g = [list(r) for r in rows]
@@ -182,7 +189,7 @@ def mood(view, kind):
             for xx in range(x, x + w): g[y + 1][xx] = 'e'
         elif kind == 'happy':
             if w == 2: pts = [(x, y + 1), (x + 1, y), (x + 2, y + 1)]
-            else: pts = [(x - 1, y + 1), (x, y)]
+            else: pts = [(x, y), (x + 1, y + 1)]
             for p in pts: g[p[1]][p[0]] = 'e'
         elif kind == 'shock':
             for yy in (y, y + 1, y + 2):

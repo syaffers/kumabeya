@@ -19,7 +19,7 @@ stacked, so N × N pixels is a square on screen: N columns × N/2 rows.
 | (Maku in the room) | about 14 × 25 | | |
 
 A 32 × 32 close-up would be 32 × 16 cells, 80% of the large view's height: far too
-big for "small". The close-ups are drawn at 32 for design, then tightened to 20.
+big for "small". The heads are designed at 32; the small view gets its own drawing at 20.
 
 ### Large: today's room
 
@@ -54,18 +54,9 @@ The whole room in a pane above the prompt: 80 × 20 cells (80 × 40 pixels).
   tasting from the ladle, typing, sipping tea, on the phone, the startled face, the
   nap bubble, the magnifying glass. Not the whole head: eye, glasses, snout, an ear
   tip and the prop are what matter.
-- **Seam ripping**, a first experiment (`docs/closeup/shots.py`): draw the shot at
-  full detail (the 32 × 32 side head plus the prop), then remove whole columns and
-  rows that carry least (plain fur, the back of the head, the jinbei), never one
-  with the eye, glasses, nose, an ear or the prop, until it fits. Then crop around
-  those if it still doesn't. Results:
-  - at 20 × 20 every shot keeps its eye, glasses, snout and prop, and still reads;
-  - at 16 × 16 the props get cut off (the bubble, the glass): 16 needs shots drawn
-    with the prop overlapping the face, or drawn by hand at that size;
-  - ripping chops outlines (the jaw, the glasses' arm) in places, so the engine
-    would rip once per shot, offline, and a person tidies the result; it is not a
-    per-frame effect.
-  ![Small-view shots, seam-ripped to 20 × 20](closeup/shots-20.png)
+- Drawn at 20 × 20 from the side head in `docs/closeup/heads.py`, by hand, once the
+  heads are settled. (Squeezing the 32 × 32 drawings down automatically, "seam
+  ripping", was tried and dropped: the results were not good enough.)
 - Claude Code's limits: the `BesidePrompt` site can float a box over the transcript
   near the right edge, just above the prompt, which is the corner we want. But that
   site only takes `Box`, `Text`, `Client` and (in the terminal) `Image`, **not**
@@ -82,8 +73,7 @@ The whole room in a pane above the prompt: 80 × 20 cells (80 × 40 pixels).
 
 - Detailed views of Maku (front, ¾, side) at 32 × 32 pixels, for his facial structure:
   `docs/closeup/heads.py` has them placed pixel by pixel, with round glasses and four
-  moods that swap only the eyes and brows. `shots.py` builds the small-view shots from
-  the same side head. The storyboard (Board 11) has
+  moods that swap only the eyes and brows. The storyboard (Board 11) has
   them with expressions, the small-view shots, and a side-profile mood board.
 
   ![Maku up close: front, ¾, side](closeup/turnaround.png)
