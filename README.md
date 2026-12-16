@@ -47,10 +47,10 @@ claude plugin install kumabeya --marketplace syaffers/kumabeya
 
 ## Use
 
-- `/maku on` shows the pane, `/maku off` hides it. While it's hidden, the status
+- `/kuma on` shows the pane, `/kuma off` hides it. While it's hidden, the status
   line says what Maku is up to.
 - The pane opens by itself on terminals 110+ columns wide; on a narrower one,
-  run `/maku on`.
+  run `/kuma on`.
 
 ## Development
 

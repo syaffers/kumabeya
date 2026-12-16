@@ -166,8 +166,8 @@ export const register: Register = on => {
 
   on('session.start', async ($, e, next) => {
     await $.command.register({
-      name: 'maku',
-      description: 'Maku (kumabeya): /maku on or /maku off',
+      name: 'kuma',
+      description: 'kumabeya: /kuma on or /kuma off shows or hides Maku',
     })
     void $.ui.open({ id: PANE, title: 'kumabeya · Maku', rows: ROWS })
     const banked = (await $.store.get(STORE_KEY)) as { score?: number } | undefined
@@ -202,13 +202,13 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('command.run', { command: 'maku' }, async ($, e) => {
+  on('command.run', { command: 'kuma' }, async ($, e) => {
     const arg = e.args.trim().toLowerCase()
-    if (arg !== 'on' && arg !== 'off') return { text: 'Usage: /maku on or /maku off' }
+    if (arg !== 'on' && arg !== 'off') return { text: 'Usage: /kuma on or /kuma off' }
     if (arg === 'off') {
       await $.ui.close({ id: PANE })
       isMounted = false
-      return { text: 'Maku steps out. /maku brings him back.' }
+      return { text: 'Maku steps out. /kuma on brings him back.' }
     }
     const opened = await $.ui.open({ id: PANE, title: 'kumabeya · Maku', rows: ROWS })
     return { text: opened.isPlaced ? 'Maku is in.' : `Maku could not get a seat: ${opened.reason}` }

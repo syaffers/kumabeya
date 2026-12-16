@@ -23,7 +23,7 @@ function decode(cells: string, columns: number, rows: number) {
 }
 
 test('the pane draws the room as half-block cells, cropped to the body', async ($, on) => {
-  on('command.register', () => ({ value: { command: 'maku' } }))
+  on('command.register', () => ({ value: { command: 'kuma' } }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('ui.status', () => ({ value: undefined }))
   on('store.get', () => ({ value: undefined }))
@@ -46,7 +46,7 @@ test('the pane draws the room as half-block cells, cropped to the body', async (
 
 test('tool calls add to the score kept from earlier sessions, and the timer repaints', async ($, on) => {
   const blits: { cells: string; columns?: number }[] = []
-  on('command.register', () => ({ value: { command: 'maku' } }))
+  on('command.register', () => ({ value: { command: 'kuma' } }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('ui.status', () => ({ value: undefined }))
   on('ui.blit', (_, e) => {
